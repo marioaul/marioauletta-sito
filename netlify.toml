@@ -1,0 +1,22 @@
+# Deploy su Netlify: build Angular e pubblicazione della cartella browser.
+[build]
+  command = "npm run build"
+  publish = "dist/mario-auletta-angular/browser"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Tutte le rotte (/, /classic) le gestisce Angular
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
