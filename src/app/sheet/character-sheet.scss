@@ -1,0 +1,27 @@
+:host{display:block}
+/* scheda personaggio */
+.sheet{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:start}
+.portrait{width:200px;aspect-ratio:1;background:linear-gradient(180deg,#3b1f5c,#a8467a);box-shadow:inset 0 0 0 3px #0b0616;position:relative}
+.portrait{margin:0;overflow:hidden}
+.portrait app-hero-sprite{position:absolute;left:50%;bottom:0;height:90%;aspect-ratio:20/26;transform:translateX(-50%)}
+.portrait figcaption{position:absolute;left:8px;bottom:8px;font-family:var(--pixel);font-size:9px;background:#0b0616;padding:5px 7px;color:var(--gold)}
+.stats{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 24px;margin:0}
+.stats dt{font-family:var(--head);color:var(--dim);font-size:17px}
+.stats dd{margin:0;font-weight:700}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{font-family:var(--head);font-weight:600;font-size:15px;line-height:1.2;padding:4px 10px;background:#0b0616;box-shadow:inset 0 0 0 2px var(--edge)}
+.c-spec li{color:var(--teal);box-shadow:inset 0 0 0 2px rgba(79,209,197,.45)}
+.c-pas li{color:var(--hp);box-shadow:inset 0 0 0 2px rgba(255,93,115,.45)}
+.stats dt{align-self:start;padding-top:3px}
+.sheet h3{font-family:var(--pixel);font-weight:400;font-size:clamp(16px,2.4vw,24px);line-height:1.4;margin-bottom:6px}
+.classpath{font-family:var(--head);font-size:18px;color:var(--teal);margin-bottom:18px}
+.bar{height:16px;background:#0b0616;box-shadow:inset 0 0 0 2px var(--edge);position:relative;margin-top:6px}
+.bar i{position:absolute;left:2px;top:2px;bottom:2px;background:repeating-linear-gradient(90deg,var(--gold) 0 10px,#e2ae2c 10px 12px)}
+.bar.hp i{background:repeating-linear-gradient(90deg,var(--hp) 0 10px,#d84860 10px 12px)}
+.barlabel{display:flex;justify-content:space-between;font-family:var(--pixel);font-size:9px;color:var(--dim);margin-top:16px}
+@media (max-width:900px){
+  .sheet{grid-template-columns:1fr}
+  .portrait{width:160px}
+  .stats{grid-template-columns:1fr;gap:2px 0}
+  .stats dd{margin-bottom:12px}
+}

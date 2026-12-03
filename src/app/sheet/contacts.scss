@@ -1,0 +1,11 @@
+:host{display:block}
+/* multigiocatore */
+.mp{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.mp a{padding:16px 18px;background:rgba(11,6,22,.45);display:grid;gap:6px;text-decoration:none;color:var(--text);box-shadow:inset 0 0 0 2px rgba(91,63,143,.6);transition:box-shadow .15s steps(2),transform .15s steps(2)}
+.mp a:hover,.mp a:focus-visible{box-shadow:inset 0 0 0 2px var(--gold);transform:translateY(-3px)}
+.mp span{font-family:var(--pixel);font-size:10px;color:var(--gold)}
+.mp b{font-family:var(--head);font-weight:600;font-size:20px;overflow-wrap:anywhere}
+.mp em{color:var(--dim);font-style:normal;font-size:15px}
+
+footer{padding:28px 20px 56px;text-align:center;font-family:var(--pixel);font-size:9px;line-height:2;color:var(--dim)}
+@media (max-width:900px){.mp{grid-template-columns:1fr}}
