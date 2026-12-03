@@ -1,0 +1,12 @@
+:host{display:block}
+/* inventario */
+.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px}
+.slot{aspect-ratio:1;background:#0b0616;display:grid;place-items:center;align-content:center;gap:6px;padding:8px;text-align:center;position:relative;cursor:default;
+  box-shadow:inset 0 0 0 3px var(--r,#5b3f8f)}
+.slot .glyph{font-family:var(--pixel);font-size:18px;color:var(--r)}
+.slot .nm{font-family:var(--head);font-size:14px;line-height:1.15}
+.slot:hover,.slot:focus-visible{background:#1a1030}
+.r-epic{--r:#b57bff}.r-rare{--r:#5fa8ff}.r-unc{--r:#5fd38d}.r-leg{--r:#ffb347}.r-com{--r:#d9d3e6}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-family:var(--head);font-size:15px;color:var(--dim)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;background:var(--r)}
+.slot.got{box-shadow:inset 0 0 0 3px var(--gold),0 0 0 2px var(--gold)}
