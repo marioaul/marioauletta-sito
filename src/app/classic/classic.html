@@ -1,0 +1,283 @@
+<header class="hero">
+  <canvas #heroBg class="hero-bg" aria-hidden="true"></canvas>
+  <div>
+    <h1 class="name"><span>Mario Auletta</span><span>sviluppatore software</span></h1>
+    <p class="intro">
+      Più di quattro anni di codice, partiti dalle centraline: C e AUTOSAR per <b>BMW</b> e
+      <b>HKMC</b>. Poi il frontend bancario in Angular per <b>Intesa Sanpaolo</b>. Oggi lavoro full
+      stack, da Sarno, tra database, API ed edge.
+    </p>
+  </div>
+
+  <div class="card-zone" [class.is-back]="back()">
+    <div class="scene">
+      <div
+        #card
+        class="card"
+        [class.flipped]="back()"
+        (click)="toggle()"
+        (animationend)="card.style.animation = 'none'"
+        role="group"
+        aria-label="Tessera personale di Mario Auletta"
+      >
+        <!-- Fronte -->
+        <div class="face front">
+          <canvas class="g" data-seed="1" aria-hidden="true"></canvas>
+          <div class="inner">
+            <div class="f-head">
+              <div class="f-title">
+                Tessera dello sviluppatore<small>Developer card, uso personale</small>
+              </div>
+              <div class="holo" [style.--h]="hue()" aria-hidden="true">MA</div>
+            </div>
+            <div class="photo" aria-hidden="true"><b>MA</b></div>
+            <div class="fields">
+              <div class="fd">
+                <span>Cognome <i>/ Surname</i></span
+                ><b>AULETTA</b>
+              </div>
+              <div class="fd">
+                <span>Nome <i>/ Name</i></span
+                ><b>MARIO</b>
+              </div>
+              <div class="fd wide">
+                <span>Professione <i>/ Occupation</i></span
+                ><b>Software developer</b>
+              </div>
+              <div class="fd">
+                <span>Residenza <i>/ Based in</i></span
+                ><b>Sarno (SA)</b>
+              </div>
+              <div class="fd">
+                <span>Esperienza <i>/ Experience</i></span
+                ><b>4 anni</b>
+              </div>
+              <div class="fd wide">
+                <span>Lingue parlate <i>/ Languages spoken</i></span
+                ><b>Angular, TypeScript, C</b>
+              </div>
+            </div>
+            <div class="f-foot">
+              <div class="signature">Mario Auletta</div>
+              <div class="ghost" aria-hidden="true">MA</div>
+            </div>
+          </div>
+          <div class="stamp" aria-hidden="true">LAUREA<br />Informatica</div>
+        </div>
+        <!-- Retro -->
+        <div class="face back">
+          <canvas class="g" data-seed="2" aria-hidden="true"></canvas>
+          <div class="inner">
+            <div class="qr" [attr.title]="profileUrl">
+              @if (qr()) {
+                <img [src]="qr()" alt="QR code del profilo" width="256" height="256" />
+              } @else {
+                <span class="qr-fallback">QR del profilo</span>
+              }
+            </div>
+            <div class="b-text">
+              <h3>Inquadra per aprire il profilo</h3>
+              <dl>
+                <dt>Email</dt>
+                <dd>auletta20&#64;gmail.com</dd>
+                <dt>LinkedIn</dt>
+                <dd>mario-auletta</dd>
+                <dt>GitHub</dt>
+                <dd>marioaul</dd>
+                <dt>Instagram</dt>
+                <dd>_marioauletta_</dd>
+              </dl>
+            </div>
+            <div class="can" aria-hidden="true">
+              <span><em>ID 0x2A6</em>&nbsp; 4D 41 52 49 4F 20 41 55 4C 45 54 54 41</span
+              ><span>CRC ok</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="flip" type="button" [attr.aria-pressed]="back()" (click)="toggle()">
+      <svg
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        aria-hidden="true"
+      >
+        <path d="M2.5 8a5.5 5.5 0 0 1 9.6-3.6M13.5 8a5.5 5.5 0 0 1-9.6 3.6" />
+        <path d="M12.6 1.8v2.9H9.7M3.4 14.2v-2.9h2.9" />
+      </svg>
+      <span>{{ back() ? 'Mostra il fronte' : 'Gira la tessera' }}</span>
+    </button>
+  </div>
+</header>
+
+<main class="content">
+  <section class="chapter" id="percorso">
+    <div>
+      <h2>Percorso</h2>
+      <p class="aside">Dal software di bordo alle app web, in ordine dal più recente.</p>
+    </div>
+    <ol class="timeline">
+      <li class="current">
+        <div class="when">Da novembre 2026</div>
+        <h3>Full stack developer</h3>
+        <div class="where">NetworkGTC-Infotel, progetto Inforef</div>
+        <p>
+          Backend, frontend ed edge. Seguo la ristrutturazione dello schema del database e propongo
+          come far evolvere l’architettura.
+        </p>
+      </li>
+      <li>
+        <div class="when">Settembre 2025 – luglio 2026</div>
+        <h3>Frontend developer</h3>
+        <div class="where">Iriscube Reply, per Intesa Sanpaolo</div>
+        <p>
+          Progetti Angular enterprise dell’ecosistema ISY/Nebulosa, compresa la banca digitale
+          ISYBank: componenti riutilizzabili sul design system NBP, integrazione con API REST e CMS,
+          gestione dello stato e lavoro con i team backend, UX e prodotto.
+        </p>
+        <div class="uses">Angular, TypeScript, RxJS, NgRx, API REST</div>
+      </li>
+      <li>
+        <div class="when">Marzo 2022 – agosto 2025</div>
+        <h3>Junior software engineer</h3>
+        <div class="where">Da Vinci Italia, Sarno</div>
+        <p>
+          BMW ZIM-H, team di diagnostica: requisiti e test su DOORS, test su CANoe e SWATT,
+          configurazione Tresos, analisi DCM e DEM. Microcontrollori per Motherson (HKMC) su AURIX
+          con winIDEA, E-Sys e Jenkins. Progetto interno BRM in .NET con Blazor, MudBlazor e Azure.
+        </p>
+        <div class="uses">
+          C, AUTOSAR, Tresos, DOORS, CANoe, SWATT, AURIX, Jenkins, Blazor, Azure
+        </div>
+      </li>
+      <li>
+        <div class="when">Formazione</div>
+        <h3>Laurea in Informatica (L-31)</h3>
+      </li>
+    </ol>
+  </section>
+
+  <section class="chapter" id="stack">
+    <div>
+      <h2>Strumenti</h2>
+      <p class="aside">
+        Quello che ho usato in quattro anni e mezzo tra automotive, banking e full stack.
+      </p>
+    </div>
+    <dl class="stack">
+      <div>
+        <dt>Frontend</dt>
+        <dd>
+          Angular, TypeScript, JavaScript, RxJS, NgRx, HTML5, CSS e SCSS, Bootstrap, Material UI,
+          jQuery, API REST
+        </dd>
+      </div>
+      <div>
+        <dt>Embedded e automotive</dt>
+        <dd>C, C++, AUTOSAR, Tresos, CANoe, SWATT, DOORS, AURIX, winIDEA, E-Sys</dd>
+      </div>
+      <div>
+        <dt>Backend, dati e cloud</dt>
+        <dd>C# e .NET, Blazor, MudBlazor, Azure, Python, SQL e MySQL, MongoDB</dd>
+      </div>
+      <div>
+        <dt>Strumenti e metodo</dt>
+        <dd>Git e GitHub, Jenkins, Jira e Confluence, Agile (Scrum, SAFe), Linux</dd>
+      </div>
+      <div>
+        <dt>Design</dt>
+        <dd>UX design, web design, Figma, Framer, WordPress ed Elementor</dd>
+      </div>
+      <div>
+        <dt>Lingue</dt>
+        <dd>Italiano madrelingua, inglese B2, francese A2</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="chapter" id="certificazioni">
+    <div><h2>Certificazioni</h2></div>
+    <ul class="certs">
+      <li>
+        <b
+          ><a
+            href="https://certificates.dev/angular/certificates/a14664cc-61d1-48df-afde-c92fc6be5a2f"
+            target="_blank"
+            rel="noopener"
+            >Certified Junior Angular Developer</a
+          ></b
+        ><span>certificates.dev, marzo 2026</span>
+      </li>
+      <li>
+        <b
+          ><a
+            href="https://www.coursera.org/account/accomplishments/verify/W8XSGZFO1NNJ"
+            target="_blank"
+            rel="noopener"
+            >Foundations of UX Design</a
+          ></b
+        ><span>Coursera, febbraio 2026</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="chapter" id="contatti">
+    <div>
+      <h2>Contatti</h2>
+      <p class="aside">Per proposte di lavoro, collaborazioni o un caffè a Sarno.</p>
+    </div>
+    <dl class="contact-list">
+      <div>
+        <dt>Email</dt>
+        <dd><a href="mailto:auletta20&#64;gmail.com">auletta20&#64;gmail.com</a></dd>
+        <button class="copy" type="button" data-copy="auletta20&#64;gmail.com">Copia</button>
+      </div>
+      <div>
+        <dt>LinkedIn</dt>
+        <dd>
+          <a
+            href="https://www.linkedin.com/in/mario-auletta-3219b0250"
+            target="_blank"
+            rel="noopener"
+            >linkedin.com/in/mario-auletta-3219b0250</a
+          >
+        </dd>
+        <button
+          class="copy"
+          type="button"
+          data-copy="https://www.linkedin.com/in/mario-auletta-3219b0250"
+        >
+          Copia
+        </button>
+      </div>
+      <div>
+        <dt>GitHub</dt>
+        <dd>
+          <a href="https://github.com/marioaul" target="_blank" rel="noopener"
+            >github.com/marioaul</a
+          >
+        </dd>
+        <button class="copy" type="button" data-copy="https://github.com/marioaul">Copia</button>
+      </div>
+      <div>
+        <dt>Instagram</dt>
+        <dd>
+          <a href="https://www.instagram.com/_marioauletta_" target="_blank" rel="noopener"
+            >&#64;_marioauletta_</a
+          >
+        </dd>
+        <button class="copy" type="button" data-copy="https://www.instagram.com/_marioauletta_">
+          Copia
+        </button>
+      </div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <span>Mario Auletta, Sarno (SA)</span>
+  <span>Aggiornato a novembre 2026</span>
+  <a routerLink="/">Versione giocabile</a>
+</footer>
