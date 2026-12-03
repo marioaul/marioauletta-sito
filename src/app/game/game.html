@@ -1,0 +1,163 @@
+<section class="stage" aria-label="Livello giocabile">
+  <div
+    #screen
+    class="screen"
+    [class.playing]="store.playing()"
+    tabindex="0"
+    aria-label="Gioco: muovi il personaggio con le frecce e leggi i cartelli"
+  >
+    <canvas
+      #game
+      width="320"
+      height="180"
+      (click)="store.state() === 'title' && openSelect()"
+    ></canvas>
+
+    <div class="hud" aria-hidden="true">
+      <div>
+        VITE <b class="hearts">{{ hearts() }}</b><br />PUNTI <b>{{ pad(store.hud().score, 6) }}</b>
+      </div>
+      <div class="r">
+        MONETE <b>{{ pad(store.hud().coins, 2) }}</b><br />MISSIONI
+        <b>{{ store.hud().missions }}/{{ store.hud().missionsTotal }}</b>
+      </div>
+    </div>
+
+    @if (store.hud().bossActive) {
+      <div class="bossbar" aria-hidden="true">
+        <span>LEGACY CODE</span><i><b [style.width.%]="(store.hud().bossHp / 3) * 100"></b></i>
+      </div>
+    }
+
+    <div class="dialog" [class.show]="store.line()" aria-live="polite">
+      @if (store.line(); as line) {
+        <span class="who">{{ line.who }}</span><span>{{ store.typed() }}</span>
+      }
+    </div>
+
+    <div class="toast" [class.show]="store.toast()" role="status">
+      <div class="ico">★</div>
+      <div>
+        <small>{{ store.toast()?.kind }}</small
+        ><span>{{ store.toast()?.text }}</span>
+      </div>
+    </div>
+
+    @if (store.state() === 'title') {
+      <div class="title">
+        <div>
+          <h1 class="ov-title">MARIO<span class="sub">player one</span></h1>
+          <button class="start" type="button" (click)="openSelect()">PREMI START</button>
+          <div class="meta">
+            <span>{{
+              store.best() ? 'RECORD ' + pad(store.best(), 6) : 'NESSUN RECORD, ANCORA'
+            }}</span>
+            <button
+              class="mute"
+              type="button"
+              [attr.aria-pressed]="!store.muted()"
+              (click)="toggleMute()"
+            >
+              {{ store.muted() ? 'AUDIO OFF' : 'AUDIO ON' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (store.state() === 'select') {
+      <div class="select" role="dialog" aria-labelledby="selTitle">
+        <div>
+          <h2 id="selTitle">SCEGLI IL PERSONAGGIO</h2>
+          <div class="cards" role="radiogroup" aria-labelledby="selTitle">
+            @for (h of heroes; track h.id) {
+              @let on = store.hero() === h.id;
+              <button
+                class="card"
+                type="button"
+                role="radio"
+                [attr.aria-checked]="on"
+                [tabIndex]="on ? 0 : -1"
+                (click)="choose(h.id)"
+              >
+                <app-hero-sprite class="sprite" [hero]="h.id" [waving]="on" />
+                <span class="nm">{{ h.name }}</span>
+                <span class="tg">{{ h.tag }}</span>
+                <span class="pk">{{ h.perk }}</span>
+                <span class="st">
+                  @for (label of statLabels; track label; let i = $index) {
+                    <span>{{ label }}</span>
+                    <i>
+                      @for (p of pips; track p) {
+                        <b [class.on]="p < h.stats[i]"></b>
+                      }
+                    </i>
+                  }
+                </span>
+              </button>
+            }
+          </div>
+          <div class="sel-foot">
+            <span class="hint">◀ ▶ PER SCEGLIERE, ▲ O INVIO PER GIOCARE</span>
+            <button class="start" type="button" (click)="begin()">GIOCA</button>
+          </div>
+        </div>
+      </div>
+    }
+
+    @if (store.result(); as r) {
+      <div class="over" role="dialog" aria-labelledby="overKind">
+        <div>
+          <h2 id="overKind">{{ r.kind === 'win' ? 'LIVELLO COMPLETATO' : 'GAME OVER' }}</h2>
+          <p class="ostats">
+            PUNTI <b>{{ pad(r.score, 6) }}</b> · TEMPO <b>{{ time(r.seconds) }}</b><br />
+            @if (r.newBest) {
+              <b>NUOVO RECORD!</b>
+            } @else {
+              RECORD {{ pad(store.best(), 6) }}
+            }
+          </p>
+          <p class="txt">
+            {{
+              r.kind === 'win'
+                ? 'Hai attraversato tutta la mia carriera. La scheda completa è qui sotto.'
+                : 'Il codice legacy ha avuto la meglio. Ritenta!'
+            }}
+          </p>
+          <div class="row">
+            <button class="start" type="button" (click)="begin()">RIGIOCA</button>
+            <button class="ghost" type="button" (click)="goToSheet()">VAI ALLA SCHEDA</button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="controls">
+    <div class="keys">
+      @for (p of padList; track p.dir) {
+        @let dir = p.dir;
+        <button
+          class="pad"
+          type="button"
+          [class.on]="padOn()[dir]"
+          [attr.aria-label]="p.label"
+          (pointerdown)="padDown(dir, $event)"
+          (pointerup)="padUp(dir, $event)"
+          (pointercancel)="padUp(dir, $event)"
+          (lostpointercapture)="padUp(dir, $event)"
+          (contextmenu)="$event.preventDefault()"
+          (keydown)="padKey(dir, $event, true)"
+          (keyup)="padKey(dir, $event, false)"
+          (blur)="padBlur(dir)"
+        >
+          {{ p.icon }}
+        </button>
+      }
+    </div>
+    <div class="help">
+      Muoviti con <kbd>←</kbd> <kbd>→</kbd>, salta con <kbd>SPAZIO</kbd>. Schiaccia i bug saltandoci
+      sopra e raccogli le skill per i potenziamenti.
+    </div>
+  </div>
+</section>
