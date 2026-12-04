@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { Home } from './home/home';
 
 export const routes: Routes = [
-  { path: '', component: Home, title: 'Mario Auletta, player one' },
+  { path: '', component: Home, title: 'Mario Auletta - Player One' },
   {
     path: 'classic',
     loadComponent: () => import('./classic/classic').then((m) => m.Classic),
