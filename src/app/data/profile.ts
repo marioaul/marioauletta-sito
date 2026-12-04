@@ -66,13 +66,41 @@ export const QUESTS: Quest[] = [
     tag: 'In corso, da novembre 2026',
     title: 'Full stack developer',
     giver: 'NetworkGTC-Infotel, progetto Inforef',
-    text: 'Lavoro su tutto lo stack di Inforef: backend, frontend ed edge.',
-    goals: [
-      'Analizzo l’architettura del progetto e propongo come farla evolvere',
-      'Guido il piano di ristrutturazione dello schema del database',
-      'Correggo i problemi che emergono dai test',
+    text: 'Piattaforma IoT per la sicurezza sul lavoro e in ambito sanitario: localizza in tempo reale persone e beni con tag BLE, UWB e GPS e genera allarmi su regole configurabili (aree, DPI, distanze, cadute, SOS, evacuazioni). Lavoro su tutti i livelli del sistema, coordinandomi con il responsabile di progetto.',
+    subQuests: [
+      {
+        title: 'Backend (Java, Spring Boot, SQL Server)',
+        goals: [
+          'API REST e nuove funzionalità: gestione dei DPI e storico delle consegne, gruppi di tag, beni con posizione fissa',
+          'Migrazioni del database con Flyway e integrazione con i dati importati da gestionali esterni',
+        ],
+      },
+      {
+        title: 'Edge server (Java)',
+        goals: [
+          'Motore delle regole d’allarme in tempo reale installato presso le sedi',
+          'Nuove regole: bene con sé, distanza dai beni assegnati, tag virtuali',
+          'Versionamento automatico delle build e test automatici',
+        ],
+      },
+      {
+        title: 'Frontend (React)',
+        goals: ['Console operativa con dashboard, mappe 2D su planimetrie DXF e viste 3D con Three.js', 'Replay degli allarmi ed editor guidato delle regole, con attenzione all’usabilità'],
+      },
+      {
+        title: 'App mobile (React Native)',
+        goals: ['App per gli operatori con SOS, rilevamento cadute e posizione', 'Build Android automatizzata con Gitea Actions e avvio della build iOS'],
+      },
+      {
+        title: 'DevOps e analisi',
+        goals: [
+          'Deploy con Docker su staging e production, aggiornamento delle istanze edge',
+          'Ambiente locale completo per i collaudi con scenari simulati',
+          'Dalle specifiche funzionali all’implementazione, verifica sui dati reali e documentazione tecnica per il team',
+        ],
+      },
     ],
-    loot: 'Bottino in arrivo: architettura, database design, full stack',
+    loot: 'Bottino: Java, Spring Boot, React, React Native, SQL Server, Flyway, Docker, Three.js, WebSocket, BLE/UWB/GPS',
   },
   {
     tag: 'Completata, set 2025 – lug 2026',
@@ -133,7 +161,7 @@ export interface Item {
 
 export const RARITIES: { id: Rarity; label: string }[] = [
   { id: 'epic', label: 'Frontend' },
-  { id: 'rare', label: 'Embedded e automotive' },
+  { id: 'rare', label: 'Embedded, automotive e IoT' },
   { id: 'unc', label: 'Backend, dati e cloud' },
   { id: 'com', label: 'Strumenti e metodo' },
   { id: 'leg', label: 'Design' },
@@ -153,6 +181,10 @@ export const INVENTORY: Item[] = [
     ['S', 'CSS e SCSS'],
     ['BS', 'Bootstrap'],
     ['MU', 'Material UI'],
+    ['Re', 'React'],
+    ['RN', 'React Native'],
+    ['3D', 'Three.js'],
+    ['WS', 'WebSocket'],
     ['jQ', 'jQuery'],
     ['{}', 'API REST e JSON'],
   ]),
@@ -167,17 +199,22 @@ export const INVENTORY: Item[] = [
     ['AU', 'AURIX'],
     ['wI', 'winIDEA'],
     ['ES', 'E-Sys'],
+    ['IoT', 'IoT: BLE, UWB, GPS'],
   ]),
   ...items('unc', [
+    ['Jv', 'Java'],
+    ['SB', 'Spring Boot'],
     ['C#', 'C# e .NET'],
     ['Bz', 'Blazor e MudBlazor'],
     ['Az', 'Azure'],
     ['Py', 'Python'],
-    ['SQ', 'SQL e MySQL'],
+    ['SQ', 'SQL Server e MySQL'],
+    ['Fw', 'Flyway'],
     ['Mg', 'MongoDB'],
   ]),
   ...items('com', [
-    ['G', 'Git e GitHub'],
+    ['G', 'Git, GitHub e Gitea'],
+    ['Dk', 'Docker'],
     ['Jk', 'Jenkins'],
     ['Ji', 'Jira e Confluence'],
     ['Ag', 'Agile, Scrum, SAFe'],
