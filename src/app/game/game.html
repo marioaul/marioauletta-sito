@@ -1,4 +1,4 @@
-<section class="stage" aria-label="Livello giocabile">
+<section #stage class="stage" [class.fs]="fullscreen()" aria-label="Livello giocabile">
   <div
     #screen
     class="screen"
@@ -130,33 +130,69 @@
         </div>
       </div>
     }
+
+    <button
+      class="fs-btn"
+      type="button"
+      [attr.aria-pressed]="fullscreen()"
+      [attr.aria-label]="fullscreen() ? 'Esci dal tutto schermo' : 'Gioca a tutto schermo'"
+      [attr.title]="fullscreen() ? 'Esci dal tutto schermo' : 'Tutto schermo'"
+      (click)="toggleFullscreen()"
+    >
+      @if (fullscreen()) {
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg>
+      } @else {
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4" />
+        </svg>
+      }
+    </button>
+
+    <!-- tasti a schermo: solo su telefoni e tablet (CSS) e solo durante la partita -->
+    @if (store.state() === 'play') {
+      <div class="touch">
+        <div class="move">
+          @for (p of movePads; track p.dir) {
+            <ng-container *ngTemplateOutlet="padBtn; context: { $implicit: p }" />
+          }
+        </div>
+        <div class="jump">
+          @for (p of jumpPads; track p.dir) {
+            <ng-container *ngTemplateOutlet="padBtn; context: { $implicit: p }" />
+          }
+        </div>
+      </div>
+    }
   </div>
 
-  <div class="controls">
-    <div class="keys">
-      @for (p of padList; track p.dir) {
-        @let dir = p.dir;
-        <button
-          class="pad"
-          type="button"
-          [class.on]="padOn()[dir]"
-          [attr.aria-label]="p.label"
-          (pointerdown)="padDown(dir, $event)"
-          (pointerup)="padUp(dir, $event)"
-          (pointercancel)="padUp(dir, $event)"
-          (lostpointercapture)="padUp(dir, $event)"
-          (contextmenu)="$event.preventDefault()"
-          (keydown)="padKey(dir, $event, true)"
-          (keyup)="padKey(dir, $event, false)"
-          (blur)="padBlur(dir)"
-        >
-          {{ p.icon }}
-        </button>
-      }
-    </div>
-    <div class="help">
-      Muoviti con <kbd>←</kbd> <kbd>→</kbd>, salta con <kbd>SPAZIO</kbd>. Schiaccia i bug saltandoci
-      sopra e raccogli le skill per i potenziamenti.
-    </div>
-  </div>
+  <p class="help">
+    <span class="help-keys">
+      Muoviti con <kbd>←</kbd> <kbd>→</kbd>, salta con <kbd>SPAZIO</kbd>.
+    </span>
+    <span class="help-touch">
+      Muoviti con <kbd>◀</kbd> <kbd>▶</kbd> in basso a sinistra, salta con <kbd>▲</kbd> in basso a
+      destra.
+    </span>
+    Schiaccia i bug saltandoci sopra e raccogli le skill per i potenziamenti.
+  </p>
+
+  <ng-template #padBtn let-p>
+    <button
+      class="pad"
+      type="button"
+      [attr.data-dir]="p.dir"
+      [class.on]="isPadOn(p.dir)"
+      [attr.aria-label]="p.label"
+      (pointerdown)="padDown(p.dir, $event)"
+      (pointerup)="padUp(p.dir, $event)"
+      (pointercancel)="padUp(p.dir, $event)"
+      (lostpointercapture)="padUp(p.dir, $event)"
+      (contextmenu)="$event.preventDefault()"
+      (keydown)="padKey(p.dir, $event, true)"
+      (keyup)="padKey(p.dir, $event, false)"
+      (blur)="padBlur(p.dir)"
+    >
+      {{ p.icon }}
+    </button>
+  </ng-template>
 </section>

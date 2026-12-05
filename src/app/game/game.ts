@@ -11,6 +11,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { HeroSprite } from '../shared/hero-sprite';
 import { HEROES, HERO_IDS, HeroId } from './engine/characters';
 import { GameEngine, Keys, createGameEngine } from './engine/game-engine';
@@ -25,9 +26,20 @@ const KEYMAP: Record<Dir, string[]> = {
   j: ['Space', 'ArrowUp', 'KeyW'],
 };
 
+/** API Fullscreen con i prefissi di Safari (iPad e Safari su macOS meno recenti). */
+type FsElement = HTMLElement & { webkitRequestFullscreen?: () => Promise<void> | void };
+/** Blocco dell'orientamento: c'è su Android (Chrome) solo a tutto schermo, non su iPhone. */
+type LockableOrientation = ScreenOrientation & {
+  lock?: (orientation: 'landscape') => Promise<void>;
+};
+type FsDocument = Document & {
+  webkitFullscreenElement?: Element | null;
+  webkitExitFullscreen?: () => Promise<void> | void;
+};
+
 @Component({
   selector: 'app-game',
-  imports: [HeroSprite],
+  imports: [HeroSprite, NgTemplateOutlet],
   templateUrl: './game.html',
   styleUrl: './game.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -37,6 +49,8 @@ const KEYMAP: Record<Dir, string[]> = {
     '(window:blur)': 'releaseAll()',
     '(document:visibilitychange)': 'releaseAll()',
     '(window:pointerup)': 'onWindowPointerUp($event)',
+    '(document:fullscreenchange)': 'onFullscreenChange()',
+    '(document:webkitfullscreenchange)': 'onFullscreenChange()',
   },
 })
 export class Game {
@@ -44,11 +58,16 @@ export class Game {
   protected readonly heroes = HEROES;
   protected readonly statLabels = ['VITE', 'SALTO', 'VELOCITÀ'];
   protected readonly pips = [0, 1, 2, 3, 4];
-  protected readonly padList: { dir: Dir; icon: string; label: string }[] = [
+  /** Tasti a schermo dentro il gioco (solo touch): frecce in basso a sinistra, salto a destra */
+  protected readonly movePads: { dir: Dir; icon: string; label: string }[] = [
     { dir: 'l', icon: '◀', label: 'Vai a sinistra' },
-    { dir: 'j', icon: '▲', label: 'Salta' },
     { dir: 'r', icon: '▶', label: 'Vai a destra' },
   ];
+  protected readonly jumpPads: { dir: Dir; icon: string; label: string }[] = [
+    { dir: 'j', icon: '▲', label: 'Salta' },
+  ];
+  /** Gioco a tutto schermo: vero fullscreen dove c'è, altrimenti (iPhone) riempie la pagina */
+  protected readonly fullscreen = signal(false);
 
   protected readonly hearts = computed(() => {
     const lives = this.store.hud().lives;
@@ -57,6 +76,7 @@ export class Game {
 
   private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>('game');
   private readonly screen = viewChild.required<ElementRef<HTMLElement>>('screen');
+  private readonly stage = viewChild.required<ElementRef<HTMLElement>>('stage');
   private readonly sfx = new Sfx();
   private engine?: GameEngine;
 
@@ -71,9 +91,17 @@ export class Game {
       this.engine = createGameEngine(this.canvas().nativeElement, this.store, this.sfx);
       if (isDevMode()) (window as unknown as { __game: unknown }).__game = this.engine.debug;
     });
-    inject(DestroyRef).onDestroy(() => this.engine?.destroy());
+    inject(DestroyRef).onDestroy(() => {
+      this.engine?.destroy();
+      if (this.fullscreen()) this.exitFullscreen();
+      document.documentElement.style.overflow = '';
+    });
     effect(() => {
       this.sfx.muted = this.store.muted();
+    });
+    // a tutto schermo la pagina sotto non deve scorrere
+    effect(() => {
+      document.documentElement.style.overflow = this.fullscreen() ? 'hidden' : '';
     });
   }
 
@@ -108,11 +136,14 @@ export class Game {
   }
 
   protected begin(): void {
+    // i tasti a schermo spariscono a fine partita: nessuno deve restare "premuto"
+    this.releaseAll();
     this.engine?.begin();
     this.screen().nativeElement.focus({ preventScroll: true });
   }
 
   protected goToSheet(): void {
+    if (this.fullscreen()) this.exitFullscreen();
     this.engine?.toTitle();
     document
       .getElementById('scheda')
@@ -125,6 +156,54 @@ export class Game {
       this.sfx.unlock();
       this.sfx.play('coin');
     }
+  }
+
+  // ---------- tutto schermo ----------
+  protected toggleFullscreen(): void {
+    if (this.fullscreen()) this.exitFullscreen();
+    else this.enterFullscreen();
+  }
+
+  private enterFullscreen(): void {
+    this.fullscreen.set(true);
+    const el = this.stage().nativeElement as FsElement;
+    const request = el.requestFullscreen?.bind(el) ?? el.webkitRequestFullscreen?.bind(el);
+    try {
+      // se il browser lo rifiuta resta la versione che riempie la pagina;
+      // dove si può, si blocca anche lo schermo in orizzontale come in un gioco vero
+      if (request) {
+        void Promise.resolve(request())
+          .then(() => this.lockLandscape())
+          .catch(() => {});
+      }
+    } catch {
+      /* fullscreen non permesso: senza blocco, il CSS ruota il gioco se il telefono è in verticale */
+    }
+    this.screen().nativeElement.focus({ preventScroll: true });
+  }
+
+  private lockLandscape(): Promise<void> {
+    const orientation = screen.orientation as LockableOrientation | undefined;
+    return Promise.resolve(orientation?.lock?.('landscape')).catch(() => {});
+  }
+
+  private exitFullscreen(): void {
+    this.fullscreen.set(false);
+    try {
+      screen.orientation?.unlock?.();
+    } catch {
+      /* orientamento non bloccato */
+    }
+    const doc = document as FsDocument;
+    if (!(doc.fullscreenElement ?? doc.webkitFullscreenElement)) return;
+    const exit = doc.exitFullscreen?.bind(doc) ?? doc.webkitExitFullscreen?.bind(doc);
+    void Promise.resolve(exit?.()).catch(() => {});
+  }
+
+  /** Uscita dal fullscreen con Esc o con il gesto del sistema */
+  protected onFullscreenChange(): void {
+    const doc = document as FsDocument;
+    if (!(doc.fullscreenElement ?? doc.webkitFullscreenElement)) this.fullscreen.set(false);
   }
 
   protected pad(n: number, len: number): string {
@@ -154,6 +233,12 @@ export class Game {
       else if (e.code === 'Escape') this.store.state.set('title');
       else return;
       e.preventDefault();
+      return;
+    }
+    // Esc chiude anche il tutto schermo simulato (quello vero lo chiude il browser)
+    if (e.key === 'Escape' && this.fullscreen()) {
+      e.preventDefault();
+      this.exitFullscreen();
       return;
     }
     if (state !== 'play' && e.key === 'Enter' && document.activeElement === screen) {
@@ -186,7 +271,6 @@ export class Game {
   // ---------- tasti a schermo ----------
   protected padDown(dir: Dir, e: PointerEvent): void {
     e.preventDefault();
-    if (this.padMenu(dir)) return;
     this.pads[dir].add(e.pointerId);
     try {
       (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
@@ -205,7 +289,6 @@ export class Game {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     e.preventDefault();
     e.stopPropagation();
-    if (down && this.padMenu(dir)) return;
     if (down) this.pads[dir].add('kbd');
     else this.pads[dir].delete('kbd');
     this.syncKeys();
@@ -221,25 +304,14 @@ export class Game {
     this.syncKeys();
   }
 
+  protected isPadOn(dir: Dir): boolean {
+    return this.padOn()[dir];
+  }
+
   protected releaseAll(): void {
     this.kb = {};
     this.pads = { l: new Set(), r: new Set(), j: new Set() };
     this.syncKeys();
-  }
-
-  /** Nei menu i tasti a schermo servono a navigare invece che a muoversi. */
-  private padMenu(dir: Dir): boolean {
-    const state = this.store.state();
-    if (state === 'title') {
-      this.openSelect();
-      return true;
-    }
-    if (state === 'select') {
-      if (dir === 'j') this.begin();
-      else this.step(dir === 'l' ? -1 : 1);
-      return true;
-    }
-    return false;
   }
 
   private syncKeys(): void {
