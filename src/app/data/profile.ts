@@ -106,14 +106,28 @@ export const QUESTS: Quest[] = [
     tag: 'Completata, set 2025 – lug 2026',
     title: 'Frontend developer',
     giver: 'Iriscube Reply, per Intesa Sanpaolo',
-    text: 'Sviluppo frontend su progetti Angular enterprise dell’ecosistema ISY/Nebulosa di Intesa Sanpaolo, compresa ISYBank, la piattaforma di banca digitale del gruppo.',
-    goals: [
-      'Componenti riutilizzabili allineati al design system NBP',
-      'Integrazione con API REST e servizi CMS',
-      'Gestione dello stato dell’applicazione con NgRx e RxJS, versionamento con Git',
-      'Funzionalità end-to-end insieme ai team backend, UX e prodotto, seguendo le linee guida della banca',
+       text: 'Sviluppo frontend su progetti Angular enterprise dell’ecosistema ISY/Nebulosa di Intesa Sanpaolo, lavorando con metodologia SAFe.',
+    subQuests: [
+      {
+        title: 'ISYBank, la banca digitale del gruppo',
+        goals: [
+          'Contributo attivo allo sviluppo della piattaforma di digital banking',
+          'Componenti riutilizzabili allineati al design system NBP, anche con Angular Material',
+          'Integrazione con API REST e servizi CMS',
+          'Gestione dello stato dell’applicazione con NgRx e RxJS, versionamento con Git',
+          'Collaborazione con i team backend, UX e prodotto, seguendo le linee guida di Intesa Sanpaolo',
+        ],
+      },
+      {
+        title: 'Ecosistema ISY/Nebulosa',
+        goals: [
+          'Sviluppo frontend sui progetti Angular enterprise dell’ecosistema',
+          'Integrazione con API REST e contenuti gestiti da CMS',
+          'Lavoro organizzato su Jira e documentazione su Confluence',
+        ],
+      },
     ],
-    loot: 'Bottino: Angular, TypeScript, RxJS, NgRx, API REST, design system',
+    loot: 'Bottino: Angular, TypeScript, RxJS, NgRx, Angular Material, API REST, CMS, design system NBP, Git, Jira, Confluence, SAFe',
   },
   {
     tag: 'Completata, mar 2022 – ago 2025',
@@ -180,6 +194,7 @@ export const INVENTORY: Item[] = [
     ['H5', 'HTML5'],
     ['S', 'CSS e SCSS'],
     ['BS', 'Bootstrap'],
+    ['AM', 'Angular Material'],
     ['MU', 'Material UI'],
     ['Re', 'React'],
     ['RN', 'React Native'],

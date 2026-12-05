@@ -52,7 +52,7 @@ export const CHECKPOINTS: Checkpoint[] = [
     name: 'IRISCUBE',
     col: '#b57bff',
     who: 'LIVELLO 4 · BANKING',
-    text: 'Frontend developer in Iriscube Reply: componenti Angular per ISYBank e l’ecosistema ISY di Intesa Sanpaolo. Attento: più avanti c’è del codice legacy…',
+    text: 'Frontend developer in Iriscube Reply per Intesa Sanpaolo: componenti Angular e NgRx per ISYBank e l’ecosistema ISY/Nebulosa, sul design system NBP. Attento: più avanti c’è del codice legacy…',
   },
   {
     x: 1885,
