@@ -85,11 +85,17 @@ export const QUESTS: Quest[] = [
       },
       {
         title: 'Frontend (React)',
-        goals: ['Console operativa con dashboard, mappe 2D su planimetrie DXF e viste 3D con Three.js', 'Replay degli allarmi ed editor guidato delle regole, con attenzione all’usabilità'],
+        goals: [
+          'Console operativa con dashboard, mappe 2D su planimetrie DXF e viste 3D con Three.js',
+          'Replay degli allarmi ed editor guidato delle regole, con attenzione all’usabilità',
+        ],
       },
       {
         title: 'App mobile (React Native)',
-        goals: ['App per gli operatori con SOS, rilevamento cadute e posizione', 'Build Android automatizzata con Gitea Actions e avvio della build iOS'],
+        goals: [
+          'App per gli operatori con SOS, rilevamento cadute e posizione',
+          'Build Android automatizzata con Gitea Actions e avvio della build iOS',
+        ],
       },
       {
         title: 'DevOps e analisi',
@@ -106,7 +112,7 @@ export const QUESTS: Quest[] = [
     tag: 'Completata, set 2025 – lug 2026',
     title: 'Frontend developer',
     giver: 'Iriscube Reply, per Intesa Sanpaolo',
-       text: 'Sviluppo frontend su progetti Angular enterprise dell’ecosistema ISY/Nebulosa di Intesa Sanpaolo, lavorando con metodologia SAFe.',
+    text: 'Sviluppo frontend su progetti Angular enterprise dell’ecosistema ISY/Nebulosa di Intesa Sanpaolo, lavorando con metodologia SAFe.',
     subQuests: [
       {
         title: 'ISYBank, la banca digitale del gruppo',
