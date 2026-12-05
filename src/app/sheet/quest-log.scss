@@ -1,23 +1,124 @@
-:host{display:block}
+:host {
+  display: block;
+}
 /* diario missioni */
-.quests{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.quest{display:grid;grid-template-columns:34px minmax(0,1fr);gap:16px;padding:16px;background:rgba(11,6,22,.45);box-shadow:inset 0 0 0 2px rgba(91,63,143,.6)}
-.quest .chk{width:34px;height:34px;display:grid;place-items:center;font-family:var(--pixel);font-size:13px;background:#0b0616;box-shadow:inset 0 0 0 2px var(--edge);color:var(--teal)}
-.quest.active{box-shadow:inset 0 0 0 2px var(--gold)}
-.quest.active .chk{color:var(--gold);animation:blink 1s steps(2) infinite}
-.quest .tag{font-family:var(--pixel);font-size:9px;color:var(--dim)}
-.quest.active .tag{color:var(--gold)}
-.quest h3{font-family:var(--head);font-weight:600;font-size:22px;line-height:1.25;margin:4px 0 2px}
-.quest .giver{color:var(--teal);font-size:16px}
-.quest p{margin:6px 0 0;color:var(--dim);font-size:17px}
-.obj{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
-.obj li{position:relative;padding-left:20px;font-size:16px;line-height:1.45;color:var(--text)}
-.obj li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;background:var(--teal);box-shadow:2px 2px 0 #0b0616}
-.quest.active .obj li::before{background:var(--gold)}
-.subq{margin-top:12px;padding:12px 16px 14px;background:rgba(11,6,22,.55);box-shadow:inset 3px 0 0 var(--teal)}
-.subq h4{font-family:var(--head);font-weight:600;font-size:18px;margin:0;color:var(--text)}
-.subq .obj{margin-top:8px}
-.quests .obj, .quests p{max-width:78ch}
-.loot{margin-top:8px;font-family:var(--head);font-size:15px;color:var(--gold)}
-@media (prefers-reduced-motion:reduce){.quest.active .chk{animation:none}}
-@keyframes blink{50%{filter:brightness(1.25)}}
+.quests {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.quest {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px;
+  background: rgba(11, 6, 22, 0.45);
+  box-shadow: inset 0 0 0 2px rgba(91, 63, 143, 0.6);
+}
+.quest .chk {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-family: var(--pixel);
+  font-size: 13px;
+  background: #0b0616;
+  box-shadow: inset 0 0 0 2px var(--edge);
+  color: var(--teal);
+}
+.quest.active {
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+.quest.active .chk {
+  color: var(--gold);
+  animation: blink 1s steps(2) infinite;
+}
+.quest .tag {
+  font-family: var(--pixel);
+  font-size: 9px;
+  color: var(--dim);
+}
+.quest.active .tag {
+  color: var(--gold);
+}
+.quest h3 {
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.25;
+  margin: 4px 0 2px;
+}
+.quest .giver {
+  color: var(--teal);
+  font-size: 16px;
+}
+.quest p {
+  margin: 6px 0 0;
+  color: var(--dim);
+  font-size: 17px;
+}
+.obj {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.obj li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.obj li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  background: var(--teal);
+  box-shadow: 2px 2px 0 #0b0616;
+}
+.quest.active .obj li::before {
+  background: var(--gold);
+}
+.subq {
+  margin-top: 12px;
+  padding: 12px 16px 14px;
+  background: rgba(11, 6, 22, 0.55);
+  box-shadow: inset 3px 0 0 var(--teal);
+}
+.subq h4 {
+  font-family: var(--head);
+  font-weight: 600;
+  font-size: 18px;
+  margin: 0;
+  color: var(--text);
+}
+.subq .obj {
+  margin-top: 8px;
+}
+.quests .obj,
+.quests p {
+  max-width: 78ch;
+}
+.loot {
+  margin-top: 8px;
+  font-family: var(--head);
+  font-size: 15px;
+  color: var(--gold);
+}
+@media (prefers-reduced-motion: reduce) {
+  .quest.active .chk {
+    animation: none;
+  }
+}
+@keyframes blink {
+  50% {
+    filter: brightness(1.25);
+  }
+}

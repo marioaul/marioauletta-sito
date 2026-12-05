@@ -2,40 +2,107 @@
  * Stili globali: token di colore e tipografia, base della pagina e finestre RPG.
  * Gli stili delle singole sezioni stanno accanto ai loro componenti.
  */
-:root{
-  --night:#140c24;     /* sfondo pagina */
-  --panel:#211539;     /* finestre */
-  --edge:#5b3f8f;      /* bordo interno finestre */
-  --text:#f4ecdf;      /* testo crema */
-  --dim:#b3a5c9;       /* testo secondario */
-  --gold:#ffcf4a;      /* monete, XP, accento */
-  --hp:#ff5d73;
-  --teal:#4fd1c5;
-  --pixel:"Press Start 2P", ui-monospace, monospace;
-  --head:"Pixelify Sans", "Trebuchet MS", sans-serif;
-  --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
-  color-scheme:dark;
+:root {
+  --night: #140c24; /* sfondo pagina */
+  --panel: #211539; /* finestre */
+  --edge: #5b3f8f; /* bordo interno finestre */
+  --text: #f4ecdf; /* testo crema */
+  --dim: #b3a5c9; /* testo secondario */
+  --gold: #ffcf4a; /* monete, XP, accento */
+  --hp: #ff5d73;
+  --teal: #4fd1c5;
+  --pixel: 'Press Start 2P', ui-monospace, monospace;
+  --head: 'Pixelify Sans', 'Trebuchet MS', sans-serif;
+  --body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  color-scheme: dark;
 }
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--night);color:var(--text);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-  background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:6px 6px}
-a{color:var(--gold)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-h1,h2,h3{margin:0;text-wrap:balance}
-.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+}
+body {
+  background: var(--night);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+a {
+  color: var(--gold);
+}
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  text-wrap: balance;
+}
+.wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
 
 /* ---------- Finestre RPG ---------- */
-.win{background:var(--panel);position:relative;padding:28px;box-shadow:0 0 0 3px #0b0616,inset 0 0 0 3px var(--edge),inset 0 0 0 6px #0b0616}
-.win > h2{font-family:var(--head);font-weight:700;font-size:30px;line-height:1.1;margin-bottom:18px;color:var(--text)}
-.win > h2 small{display:block;font-family:var(--body);font-weight:400;font-size:16px;color:var(--dim);margin-top:6px}
+.win {
+  background: var(--panel);
+  position: relative;
+  padding: 28px;
+  box-shadow:
+    0 0 0 3px #0b0616,
+    inset 0 0 0 3px var(--edge),
+    inset 0 0 0 6px #0b0616;
+}
+.win > h2 {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.1;
+  margin-bottom: 18px;
+  color: var(--text);
+}
+.win > h2 small {
+  display: block;
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--dim);
+  margin-top: 6px;
+}
 
-.grid{padding:44px 0 20px;display:grid;gap:28px}
+.grid {
+  padding: 44px 0 20px;
+  display: grid;
+  gap: 28px;
+}
 
-footer{padding:28px 20px 56px;text-align:center;font-family:var(--pixel);font-size:9px;line-height:2;color:var(--dim)}
-footer a{color:var(--dim)}
+footer {
+  padding: 28px 20px 56px;
+  text-align: center;
+  font-family: var(--pixel);
+  font-size: 9px;
+  line-height: 2;
+  color: var(--dim);
+}
+footer a {
+  color: var(--dim);
+}
 
-@media (max-width:560px){
-  .wrap{padding:0 14px}
-  .win{padding:20px}
+@media (max-width: 560px) {
+  .wrap {
+    padding: 0 14px;
+  }
+  .win {
+    padding: 20px;
+  }
 }
