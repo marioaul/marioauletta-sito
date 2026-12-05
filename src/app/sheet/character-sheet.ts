@@ -46,8 +46,7 @@ import { HeroSprite } from '../shared/hero-sprite';
             <dd>{{ p.stats[4].value }}</dd>
           </dl>
           <div class="barlabel">
-            <span>{{ p.xp.label }}</span
-            ><span>{{ p.xp.until }}</span>
+            <span>{{ p.xp.label }}</span><span>{{ p.xp.until }}</span>
           </div>
           <div class="bar"><i [style.width.%]="p.xp.percent"></i></div>
           <div class="barlabel"><span>Voglia di nuove sfide</span><span>MAX</span></div>

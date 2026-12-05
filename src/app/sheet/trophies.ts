@@ -14,16 +14,14 @@ import { TROPHIES } from '../data/profile';
             <a class="trophy big-t" [href]="t.url" target="_blank" rel="noopener">
               <div class="cup">{{ t.icon }}</div>
               <div>
-                <b>{{ t.title }}</b
-                ><small>{{ t.detail }}</small>
+                <b>{{ t.title }}</b><small>{{ t.detail }}</small>
               </div>
             </a>
           } @else {
             <div class="trophy big-t">
               <div class="cup">{{ t.icon }}</div>
               <div>
-                <b>{{ t.title }}</b
-                ><small>{{ t.detail }}</small>
+                <b>{{ t.title }}</b><small>{{ t.detail }}</small>
               </div>
             </div>
           }
