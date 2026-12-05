@@ -4,6 +4,8 @@
 }
 .screen {
   position: relative;
+  /* le misure dei tasti e dell'icona seguono la larghezza dello schermo di gioco (cqw) */
+  container-type: inline-size;
   width: 100%;
   aspect-ratio: 16/9;
   background: #000;
@@ -41,6 +43,8 @@
   justify-content: space-between;
   gap: 12px;
   padding: 2.2% 2.6%;
+  /* spazio per l'icona del tutto schermo in alto a destra */
+  padding-right: calc(3.2% + var(--fs-size));
   font-family: var(--pixel);
   font-size: clamp(7px, 1.15vw, 13px);
   line-height: 1.7;
@@ -437,42 +441,77 @@
     inset 0 0 0 2px var(--gold),
     0 0 0 2px var(--gold);
 }
-.controls {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  margin-top: 26px;
-  text-align: center;
+/* ---------- icona tutto schermo (angolo in alto a destra del gioco) ---------- */
+.screen {
+  --fs-size: clamp(26px, 4.4cqw, 40px);
 }
-.keys {
-  display: flex;
-  gap: 14px;
+.fs-btn {
+  position: absolute;
+  top: 2.4%;
+  right: 1.8%;
+  z-index: 6;
+  width: var(--fs-size);
+  height: var(--fs-size);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: rgba(11, 6, 22, 0.6);
+  box-shadow: inset 0 0 0 2px var(--edge);
+  color: var(--text);
+  cursor: pointer;
+}
+.fs-btn svg {
+  width: 55%;
+  height: 55%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: square;
+}
+.fs-btn:hover {
+  color: var(--gold);
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+.fs-btn:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* ---------- tasti a schermo: solo telefoni e tablet, dentro il gioco ---------- */
+.touch {
+  display: none;
 }
 .pad {
   font-family: var(--pixel);
-  font-size: 16px;
-  width: 68px;
-  height: 60px;
-  background: var(--panel);
   color: var(--text);
   border: 0;
   cursor: pointer;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  background: rgba(33, 21, 57, 0.35);
   box-shadow:
-    0 4px 0 #0b0616,
+    0 3px 0 rgba(11, 6, 22, 0.5),
     inset 0 0 0 3px var(--edge);
+  /* molto trasparenti: il gioco si vede attraverso, si accendono solo quando li premi */
+  opacity: 0.45;
 }
 .pad:active,
 .pad.on {
-  transform: translateY(3px);
+  transform: translateY(2px);
+  opacity: 0.85;
   box-shadow:
     0 1px 0 #0b0616,
     inset 0 0 0 3px var(--gold);
 }
+
+/* ---------- istruzioni sotto il gioco ---------- */
 .help {
+  margin: 24px auto 0;
+  max-width: 900px;
+  text-align: center;
   font-family: var(--head);
   font-size: 16px;
   color: var(--dim);
@@ -484,6 +523,89 @@
   padding: 4px 6px;
   box-shadow: inset 0 0 0 2px var(--edge);
   color: var(--text);
+}
+.help-touch {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .touch {
+    position: absolute;
+    left: 3%;
+    right: 3%;
+    bottom: 5%;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    pointer-events: none;
+  }
+  .move,
+  .jump {
+    display: flex;
+    gap: 2.5cqw;
+    pointer-events: auto;
+  }
+  .pad {
+    width: clamp(42px, 12cqw, 76px);
+    height: clamp(40px, 11cqw, 70px);
+    font-size: clamp(14px, 3cqw, 22px);
+  }
+  .pad[data-dir='j'] {
+    width: clamp(52px, 15cqw, 96px);
+  }
+  .help-keys {
+    display: none;
+  }
+  .help-touch {
+    display: inline;
+  }
+}
+
+/* ---------- tutto schermo ---------- */
+/* Funziona sia con il vero fullscreen sia come pagina intera (iPhone) */
+.stage.fs {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+  background: #0b0616;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+.fs .screen {
+  width: min(100%, calc(100dvh * 16 / 9));
+  flex: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.fs .help {
+  display: none;
+}
+
+/*
+ * Telefono tenuto in verticale a tutto schermo: il gioco si ruota di 90° e si gioca
+ * girando il telefono, come in un gioco vero. Serve dove il browser non blocca
+ * l'orientamento (iPhone); su Android il blocco mette già lo schermo in orizzontale.
+ */
+@media (hover: none) and (pointer: coarse) and (orientation: portrait) {
+  .stage.fs {
+    inset: auto;
+    top: 0;
+    left: 0;
+    width: 100dvh;
+    height: 100vw;
+    padding: 0;
+    transform-origin: top left;
+    transform: rotate(90deg) translateY(-100%);
+  }
+  .fs .screen {
+    width: min(100dvh, calc(100vw * 16 / 9));
+  }
 }
 
 @media (max-width: 560px) {
