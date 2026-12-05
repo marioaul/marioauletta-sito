@@ -15,7 +15,10 @@ Serve Node 22 o più recente.
 npm install
 npm start          # http://localhost:4200
 npm run build      # build di produzione in dist/mario-auletta-angular/browser
+npm test           # test con Vitest (in watch; una sola volta: npm test -- --watch=false)
 ```
+
+A ogni push su `main` e a ogni pull request GitHub Actions (`.github/workflows/ci.yml`) controlla formattazione, test e build.
 
 ## Struttura
 

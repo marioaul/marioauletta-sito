@@ -1,3 +1,5 @@
+# Controlli automatici a ogni push su main e a ogni pull request.
+# Il deploy resta a Netlify: qui si verifica solo che il progetto sia in ordine.
 name: CI
 
 on:
@@ -9,6 +11,9 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,7 +22,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
 
       - name: Installa le dipendenze
@@ -25,6 +30,9 @@ jobs:
 
       - name: Controlla la formattazione
         run: npx prettier --check "src/**/*.{ts,html,scss}"
+
+      - name: Test
+        run: npm test -- --watch=false
 
       - name: Build di produzione
         run: npm run build
