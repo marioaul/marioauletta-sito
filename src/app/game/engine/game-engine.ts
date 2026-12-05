@@ -600,7 +600,8 @@ export function createGameEngine(cv: HTMLCanvasElement, store: GameStore, sfx: S
       gameOver();
       return;
     }
-    P.x = lastCheck;
+    // con il boss attivo si riparte dentro l'arena, altrimenti si sarebbe fuori inquadratura
+    P.x = boss.active && !boss.dead ? ARENA[0] + 10 : lastCheck;
     P.y = GROUND - 40;
     P.vx = 0;
     P.vy = 0;
@@ -652,6 +653,11 @@ export function createGameEngine(cv: HTMLCanvasElement, store: GameStore, sfx: S
     P.x = Math.max(4, Math.min(WORLD - 16, P.x));
     if (!wallOpen && P.x + 12 > WALL_X) {
       P.x = WALL_X - 12;
+      P.vx = 0;
+    }
+    // durante il boss la telecamera è bloccata sull'arena: non si può uscire a sinistra
+    if (boss.active && !boss.dead && P.x < ARENA[0]) {
+      P.x = ARENA[0];
       P.vx = 0;
     }
 
@@ -922,6 +928,8 @@ export function createGameEngine(cv: HTMLCanvasElement, store: GameStore, sfx: S
     sfx.play('power');
     store.result.set(null);
     reset();
+    // il programmatore parte con il doppio salto: si illumina anche nell'inventario
+    if (has.TS) store.collect('TS');
     hud();
     setState('play');
     startTime = performance.now();

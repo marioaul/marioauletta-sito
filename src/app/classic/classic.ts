@@ -181,7 +181,12 @@ export class Classic {
       if (!btn || !val || val.classList.contains('todo')) return;
       btn.disabled = false;
       btn.addEventListener('click', () => {
-        navigator.clipboard.writeText(btn.dataset['copy'] || val.textContent?.trim() || '').then(
+        const text = btn.dataset['copy'] || val.textContent?.trim() || '';
+        // navigator.clipboard esiste solo su HTTPS e localhost
+        const write = navigator.clipboard
+          ? navigator.clipboard.writeText(text)
+          : Promise.reject(new Error('clipboard non disponibile'));
+        write.then(
           () => {
             btn.textContent = 'Copiato';
             setTimeout(() => (btn.textContent = 'Copia'), 1600);
