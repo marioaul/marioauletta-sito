@@ -16,6 +16,7 @@ import { HEROES, HERO_IDS, HeroId } from './engine/characters';
 import { GameEngine, Keys, createGameEngine } from './engine/game-engine';
 import { Sfx } from './engine/sfx';
 import { GameStore } from './game.store';
+import { KonamiTracker } from './konami';
 
 type Dir = keyof Keys;
 const KEYMAP: Record<Dir, string[]> = {
@@ -23,18 +24,6 @@ const KEYMAP: Record<Dir, string[]> = {
   r: ['ArrowRight', 'KeyD'],
   j: ['Space', 'ArrowUp', 'KeyW'],
 };
-const KONAMI = [
-  'ArrowUp',
-  'ArrowUp',
-  'ArrowDown',
-  'ArrowDown',
-  'ArrowLeft',
-  'ArrowRight',
-  'ArrowLeft',
-  'ArrowRight',
-  'b',
-  'a',
-];
 
 @Component({
   selector: 'app-game',
@@ -75,7 +64,7 @@ export class Game {
   private kb: Record<string, boolean> = {};
   private pads: Record<Dir, Set<number | string>> = { l: new Set(), r: new Set(), j: new Set() };
   protected readonly padOn = signal({ l: false, r: false, j: false });
-  private konamiPos = 0;
+  private readonly konami = new KonamiTracker();
 
   constructor() {
     afterNextRender(() => {
@@ -92,6 +81,8 @@ export class Game {
   protected openSelect(): void {
     const s = this.store.state();
     if (s === 'play' || s === 'select') return;
+    // a fine partita si aspetta il riepilogo, altrimenti si aprirebbero due finestre insieme
+    if ((s === 'over' || s === 'win') && !this.store.result()) return;
     this.sfx.unlock();
     this.store.result.set(null);
     this.store.state.set('select');
@@ -152,7 +143,7 @@ export class Game {
 
   // ---------- tastiera ----------
   protected onKeyDown(e: KeyboardEvent): void {
-    this.trackKonami(e.key);
+    if (!e.repeat) this.trackKonami(e.key);
     const state = this.store.state();
     const screen = this.screen().nativeElement;
 
@@ -186,11 +177,7 @@ export class Game {
   }
 
   private trackKonami(key: string): void {
-    const want = KONAMI[this.konamiPos];
-    this.konamiPos =
-      key === want || key.toLowerCase() === want ? this.konamiPos + 1 : key === KONAMI[0] ? 1 : 0;
-    if (this.konamiPos === KONAMI.length) {
-      this.konamiPos = 0;
+    if (this.konami.press(key)) {
       this.engine?.konami();
       this.store.notify('Codice segreto', 'Vecchia scuola: +1 vita e arrivano le rondini');
     }
